@@ -4,29 +4,6 @@ Ask a financial report a question, get a short answer and the PDF page it came f
 the 84 PDFs referenced by FinanceBench — retrieval, reranking and generation all run on the machine,
 with no external LLM API.
 
-## Pipeline
-
-```mermaid
-flowchart LR
-  A[84 FinanceBench PDFs] --> B[PyMuPDF: text per page]
-  B --> C[Page-local chunks: 250/500 words, 50 overlap]
-  C --> D[qwen3-embedding:0.6b via Ollama]
-  D --> E[(Chroma, cosine)]
-  Q[Question] --> F[Dense top 30]
-  E --> F
-  F --> G[BM25 top 30 + RRF - hybrid branch]
-  G --> H[BAAI/bge-reranker-v2-m3, FP16 CUDA]
-  H --> I[Up to 6 chunks, 16k token budget]
-  I --> J[qwen3.5:4b, JSON answer]
-  J --> K[[S1] resolved to doc, page, URL]
-```
-
-Offline: parse each physical page, audit page alignment, chunk without crossing page boundaries,
-embed once, persist the index with a fingerprint (corpus hash, model, chunk size, overlap, metric).
-Online: embed the question with a retrieval instruction, retrieve, rerank, build a bounded context,
-generate, resolve citations. Every chunk carries `doc_id` and `page_index`, which is what makes
-page-level sources and evidence-page scoring possible.
-
 ## Stack
 
 | Layer | Choice |
@@ -94,13 +71,3 @@ financebench-rag report
 `--shard-index/--shard-count` splits questions across workers; `--limit` makes a labelled smoke run
 that is never reported as a benchmark. A run only counts as complete when questions, provenance and
 alignment checks all match — failures stay in the denominator.
-
-## Limitations
-
-* Text extraction only: no OCR or table-structure recovery, so scanned or multi-column pages can lose
-  the row/column relation a question depends on.
-* The corpus is the 84 PDFs these questions reference, not an arbitrary financial corpus.
-* Citations are validated for existence, not for entailment — a real `[S1]` can support a wrong claim.
-* PDF text is untrusted input; a prompt line is not a sandbox for real users.
-
-Protocol details: [`docs/EVALUATION.md`](docs/EVALUATION.md).
