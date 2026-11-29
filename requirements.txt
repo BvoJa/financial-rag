@@ -1,0 +1,14 @@
+langchain-core==1.8.2
+langchain-ollama==1.1.0
+ollama==0.6.1
+langchain-chroma==1.1.0
+langchain-text-splitters==1.0.0
+chromadb==1.5.9
+PyMuPDF==1.26.7
+torch==2.8.0
+transformers==4.57.1
+sentencepiece==0.2.1
+tokenizers==0.22.2
+psutil==7.0.0
+zstandard==0.23.0
+rank-bm25==0.2.2

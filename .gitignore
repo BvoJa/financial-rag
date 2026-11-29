@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+data/
+artifacts/
+dist/
+.ollama/
+/.env
+
+deploy/
+data/
+tmp/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
