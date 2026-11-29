@@ -50,24 +50,3 @@ docs/EVALUATION.md      population, latency boundaries, ablation protocol, hybri
 notebooks/  scripts/    Kaggle run on two T4s, setup and packaging
 tests/                  chunking, page mapping, metrics, hybrid, failure accounting
 ```
-
-## Quick start
-
-Python 3.11.8–3.13, [Ollama](https://ollama.com) on `127.0.0.1:11434` (override with `OLLAMA_URL`),
-a CUDA GPU for the FP16 reranker.
-
-```bash
-ollama pull qwen3-embedding:0.6b && ollama pull qwen3.5:4b
-pip install -e . && pytest -q
-
-financebench-rag prepare          # 150 questions + referenced PDFs, then page audit
-financebench-rag preflight        # GPU check, model identity, warmup
-financebench-rag ask "What was 3M's FY2022 capital expenditure?"
-
-financebench-rag run --chunk-size 500 --scope corpus --rerank on
-financebench-rag report
-```
-
-`--shard-index/--shard-count` splits questions across workers; `--limit` makes a labelled smoke run
-that is never reported as a benchmark. A run only counts as complete when questions, provenance and
-alignment checks all match — failures stay in the denominator.
