@@ -50,3 +50,9 @@ docs/EVALUATION.md      population, latency boundaries, ablation protocol, hybri
 notebooks/  scripts/    Kaggle run on two T4s, setup and packaging
 tests/                  chunking, page mapping, metrics, hybrid, failure accounting
 ```
+
+## Demo
+
+Live demo: https://financial-rag-one.vercel.app
+
+![Demo](assets/demo.png)
