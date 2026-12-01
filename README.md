@@ -1,5 +1,11 @@
 # Financial Document Question Answering with RAG
 
+## Demo
+
+Live demo: https://financial-rag-one.vercel.app
+
+![Demo](assets/demo.png)
+
 Ask a financial report a question, get a short answer and the PDF page it came from. Local RAG over
 the 84 PDFs referenced by FinanceBench — retrieval, reranking and generation all run on the machine,
 with no external LLM API.
@@ -50,9 +56,3 @@ docs/EVALUATION.md      population, latency boundaries, ablation protocol, hybri
 notebooks/  scripts/    Kaggle run on two T4s, setup and packaging
 tests/                  chunking, page mapping, metrics, hybrid, failure accounting
 ```
-
-## Demo
-
-Live demo: https://financial-rag-one.vercel.app
-
-![Demo](assets/demo.png)
